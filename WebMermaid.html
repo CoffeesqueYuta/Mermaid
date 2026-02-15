@@ -1,0 +1,162 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <style>
+    /* Page layout (print-friendly) */
+    body {
+      margin: 24px;
+      background: #fff;
+      color: #111;
+      font-family: "Times New Roman", "Noto Serif JP", serif; /* academic-ish */
+    }
+
+    .figure {
+      max-width: 1100px;
+      margin: 0 auto 28px auto;
+      padding: 8px 0;
+    }
+
+    /* Make Mermaid output look like a paper figure */
+    .mermaid svg {
+      background: #fff !important;
+    }
+
+    /* General monochrome stroke/fill overrides */
+    .mermaid .node rect,
+    .mermaid .node circle,
+    .mermaid .node ellipse,
+    .mermaid .node polygon,
+    .mermaid .node path {
+      fill: #fff !important;
+      stroke: #111 !important;
+      stroke-width: 1.1px !important;
+    }
+
+    .mermaid .edgePath path,
+    .mermaid .flowchart-link,
+    .mermaid .messageLine0,
+    .mermaid .messageLine1,
+    .mermaid .loopLine {
+      stroke: #111 !important;
+      stroke-width: 1.1px !important;
+      fill: none !important;
+    }
+
+    .mermaid .arrowheadPath,
+    .mermaid marker path {
+      fill: #111 !important;
+      stroke: #111 !important;
+    }
+
+    /* Text: crisp, dark, no glow */
+    .mermaid text,
+    .mermaid .label text,
+    .mermaid .nodeLabel,
+    .mermaid .edgeLabel,
+    .mermaid .messageText,
+    .mermaid .loopText,
+    .mermaid .noteText {
+      fill: #111 !important;
+      font-family: "Times New Roman", "Noto Serif JP", serif !important;
+      font-size: 14px !important;
+    }
+
+    /* Remove Mermaid's default edge label box styling */
+    .mermaid .edgeLabel,
+    .mermaid .label {
+      background: transparent !important;
+    }
+    .mermaid .edgeLabel rect {
+      fill: #fff !important;
+      stroke: #111 !important;
+      stroke-width: 0.9px !important;
+      rx: 2 !important;
+      ry: 2 !important;
+    }
+
+    /* Optional: subtle rounded corners for rectangles */
+    .mermaid .node rect {
+      rx: 3 !important;
+      ry: 3 !important;
+    }
+
+    /* Sequence diagram notes: paper-style */
+    .mermaid .note rect {
+      fill: #fff !important;
+      stroke: #111 !important;
+      stroke-width: 1px !important;
+    }
+
+    /* If Mermaid theme adds shadows/filters, kill them */
+    .mermaid defs filter { display: none !important; }
+  </style>
+</head>
+<body>
+
+<div class="mermaid">
+graph TD
+  A[Start] --> B{決定}
+  B -->|Yes| C[Do it]
+  B -->|No| D[Stop]
+</div>
+
+<div class="mermaid">
+graph TD;
+    A[( db )] -->|1. aaa| B[HQ]
+    B -->|2. send| C[hhhh]
+    C -->|3. send| D[branches]
+    D -->|4. adjust| C
+    C -->|5. finish| D
+</div>
+
+ <script>
+    mermaid.initialize({
+      startOnLoad: true,
+
+      // Keep things minimal / monotone
+      theme: "base",
+      themeVariables: {
+        // Make Mermaid's own variables monochrome
+        primaryColor: "#ffffff",
+        primaryBorderColor: "#111111",
+        primaryTextColor: "#111111",
+
+        lineColor: "#111111",
+        textColor: "#111111",
+        fontFamily: '"Times New Roman","Noto Serif JP",serif',
+        fontSize: "14px",
+
+        // Edge label box
+        edgeLabelBackground: "#ffffff",
+
+        // Sequence diagram
+        actorBorder: "#111111",
+        actorBackground: "#ffffff",
+        signalColor: "#111111",
+        signalTextColor: "#111111",
+        noteBorderColor: "#111111",
+        noteBkgColor: "#ffffff"
+      },
+
+      flowchart: {
+        curve: "linear",          // less “cartoony”
+        nodeSpacing: 40,
+        rankSpacing: 45,
+        padding: 10
+      },
+
+      sequence: {
+        diagramMarginX: 30,
+        diagramMarginY: 10,
+        actorMargin: 35,
+        boxMargin: 8,
+        messageMargin: 25
+      }
+    });
+  </script>
+
+</body>
+</html>
